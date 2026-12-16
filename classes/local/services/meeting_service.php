@@ -214,6 +214,21 @@ class meeting_service {
     }
 
     /**
+     * Build the condition that limits reports covering several activities to the courses other plugins allow.
+     *
+     * Plugins add their conditions through the {@see \bbbext_bnx\hook\filter_report_courses} hook, for example to
+     * keep the report to the organisation the viewer is working in. This comes on top of the capability checks.
+     *
+     * @param string $roomalias BigBlueButton activity table alias.
+     * @return array SQL condition and parameters.
+     */
+    public static function get_report_course_sql(string $roomalias): array {
+        $hook = new \bbbext_bnx\hook\filter_report_courses("{$roomalias}.course");
+        \core\di::get(\core\hook\manager::class)->dispatch($hook);
+        return $hook->get_sql();
+    }
+
+    /**
      * Reject scheduled custom reports that cannot enforce access for every recipient.
      */
     public static function require_safe_custom_report_execution(): void {

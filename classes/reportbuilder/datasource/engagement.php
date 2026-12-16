@@ -97,6 +97,7 @@ class engagement extends datasource {
                 ON {$roomalias}.id = {$bnxalias}.bigbluebuttonbnid");
         [$visibilitysql, $visibilityparams] = meeting_service::get_report_visibility_sql($meetingalias, $roomalias, null, true);
         $this->add_base_condition_sql($visibilitysql, $visibilityparams);
+        $this->add_base_condition_sql(...meeting_service::get_report_course_sql($roomalias));
 
         // Join the course entity for rooms.
         $courseentity = new course();

@@ -60,6 +60,7 @@ class rooms extends datasource {
         $this->set_main_table('bigbluebuttonbn', $roomalias);
         $this->add_entity($roomentity);
         $this->add_base_condition_sql(meeting_service::get_report_room_visibility_sql($roomalias));
+        $this->add_base_condition_sql(...meeting_service::get_report_course_sql($roomalias));
 
         // Join the course entity for rooms.
         $courseentity = new course();

@@ -105,6 +105,9 @@ class attendance extends system_report {
             $context->contextlevel === CONTEXT_MODULE ? (int) $context->instanceid : null
         );
         $this->add_base_condition_sql($visibilitysql, $visibilityparams);
+        if ($context->contextlevel !== CONTEXT_MODULE) {
+            $this->add_base_condition_sql(...meeting_service::get_report_course_sql($roomalias));
+        }
 
         // Join the course entity for rooms.
         $courseentity = new course();
